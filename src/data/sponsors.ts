@@ -63,6 +63,8 @@ export const sponsorBox = { height: "h-28 md:h-32", width: "w-40 md:w-52" };
 export const sponsors: ISponsor[] = [
   // Urutan array = urutan tampil dari atas ke bawah (logo `wide` masing-masing satu baris sendiri).
   { name: "Reza.Photowork", logo: "reza-photowork.png", wide: true, blend: true, dimensi: { width: 910, height: 136 } },
+  // Logo tinggi (3:4) dengan tulisan kecil di bawah → `tall` meninggikan kotaknya.
+  { name: "Simbol", logo: "simbol.png", blend: true, tall: true, dimensi: { width: 600, height: 800 } },
   // Logo memanjang (±7:1) dengan teks alamat kecil → `wide` melebarkan kotaknya agar terbaca.
   // File sudah dibersihkan: latar hitam asli dibuang jadi transparan, outline putih stiker dipertahankan
   // agar teks navy terbaca di atas latar terang maupun gelap.
@@ -72,8 +74,6 @@ export const sponsors: ISponsor[] = [
   // Havor: latar gelap aslinya SENGAJA dipertahankan (permintaan pemilik); sudut membulat sudah ada di file,
   // jadi `blend: true` agar tidak dibungkus kotak putih lagi.
   { name: "Havor Jersey", logo: "havor-jersey-gelap.png", blend: true, dimensi: { width: 600, height: 400 } },
-  // Logo tinggi (3:4) dengan tulisan kecil di bawah → `tall` meninggikan kotaknya.
-  { name: "Simbol", logo: "simbol.png", blend: true, tall: true, dimensi: { width: 600, height: 800 } },
 ];
 
 /** Path lengkap file logo. Menerima nama file maupun path absolut (untuk fleksibilitas). */
