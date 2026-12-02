@@ -46,6 +46,8 @@ export interface ISponsor {
   url?: string;
   /** true = logo sangat memanjang (mis. teks + alamat): kotaknya dilebarkan agar teks kecil tetap terbaca. */
   wide?: boolean;
+  /** true = logo bertumpuk/tinggi (rasio < ±0,8, mis. bintang + tulisan di bawahnya): kotaknya ditinggikan agar tulisannya terbaca. */
+  tall?: boolean;
   /** Dimensi asli file (px) agar rasio gambar benar sebelum dimuat. Bila kosong dipakai ukuran bawaan. */
   dimensi?: { width: number; height: number };
   /** true = file PNG/SVG berlatar transparan: tampil tanpa kotak putih, menyatu dengan latar seksi. */
@@ -70,6 +72,8 @@ export const sponsors: ISponsor[] = [
   // Havor: latar gelap aslinya SENGAJA dipertahankan (permintaan pemilik); sudut membulat sudah ada di file,
   // jadi `blend: true` agar tidak dibungkus kotak putih lagi.
   { name: "Havor Jersey", logo: "havor-jersey-gelap.png", blend: true, dimensi: { width: 600, height: 400 } },
+  // Logo tinggi (3:4) dengan tulisan kecil di bawah → `tall` meninggikan kotaknya.
+  { name: "Simbol", logo: "simbol.png", blend: true, tall: true, dimensi: { width: 600, height: 800 } },
 ];
 
 /** Path lengkap file logo. Menerima nama file maupun path absolut (untuk fleksibilitas). */

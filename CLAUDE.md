@@ -221,6 +221,8 @@ lanjutan untuk agent (kontrak core, cara menguji aman, catatan perubahan): **`do
      teks kecilnya terbaca. Di ponsel kotaknya selebar kolom penuh tanpa padding (itu batas terbesar yang mungkin).
      **JANGAN mengubah/menyusun ulang isi logo** (teks, proporsi antar-baris) — pemilik hanya mengizinkan
      penyesuaian UKURAN. Kotak logo biasa juga sengaja lebih besar di ponsel (`sponsorBox`).
+     Logo tinggi/bertumpuk (rasio < ±0,8, mis. Simbol) pakai `tall: true` — kotak lebih tinggi agar tulisan
+     kecilnya terbaca. Logo yang sudah transparan dari sumbernya tidak perlu diolah skrip (cukup dipangkas).
   5. Setelah memasang: lihat di desktop dan ponsel 375px (teks terkecil harus terbaca, tanpa overflow).
 - **Mockup jersey/medali/string bag** (seksi `Flyer`): isi hanya lewat `src/data/flyer.ts` (petunjuk di komentar kepalanya);
   jangan hardcode gambar di `Flyer.tsx`. Kotak "Mockup segera hadir" (bila ada slot kosong) termasuk konten SAMPLE yang wajib

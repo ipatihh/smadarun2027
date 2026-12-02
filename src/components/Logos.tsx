@@ -17,7 +17,9 @@ const SponsorLogo: React.FC<{ sponsor: ISponsor }> = ({ sponsor }) => {
   // Logo `wide`: kotak melebar (maks. 22rem) supaya teks kecil di dalam logo tetap terbaca; tingginya sama.
   const ukuranKotak = sponsor.wide
     ? "w-full max-w-[22rem] px-0 sm:h-20 sm:px-3"
-    : `${sponsorBox.height} ${sponsorBox.width} px-4`;
+    : sponsor.tall
+      ? "h-36 w-40 px-4 md:h-44 md:w-52"
+      : `${sponsorBox.height} ${sponsorBox.width} px-4`;
   // Logo `blend` (PNG latar transparan): tanpa kotak putih/garis, menyatu dengan latar seksi. Outline
   // putih stiker pada gambarnya yang menjaga teks tetap terbaca di mode terang maupun gelap.
   const gayaKotak = sponsor.blend
