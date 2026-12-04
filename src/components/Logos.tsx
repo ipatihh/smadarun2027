@@ -12,14 +12,17 @@ import Eyebrow from "./Eyebrow";
  * maupun memanjang tetap sejajar secara optis berapa pun jumlahnya.
  */
 
-const SponsorLogo: React.FC<{ sponsor: ISponsor }> = ({ sponsor }) => {
+const SponsorLogo: React.FC<{ sponsor: ISponsor; sebaris?: boolean }> = ({ sponsor, sebaris = false }) => {
   // bg-logo-surface tetap terang di mode gelap — logo sponsor hampir selalu dibuat untuk latar putih.
-  // Logo `wide`: kotak melebar (maks. 22rem) supaya teks kecil di dalam logo tetap terbaca; tingginya sama.
-  const ukuranKotak = sponsor.wide
-    ? "w-full max-w-[22rem] px-0 sm:h-20 sm:px-3"
+  // Logo `wide`: kotak lebih lebar (14rem ponsel, 18rem desktop) supaya teks di dalam logo tetap terbaca.
+  // Dalam baris bersama (`sebaris`) lebar diatur pembungkusnya; kotak hanya mengisi penuh.
+  const ukuranKotak = sebaris
+    ? "w-full"
+    : sponsor.wide
+    ? "w-full max-w-[14rem] md:max-w-[18rem]"
     : sponsor.tall
-      ? "h-36 w-40 px-4 md:h-44 md:w-52"
-      : `${sponsorBox.height} ${sponsorBox.width} px-4`;
+      ? "h-24 w-24 md:h-28 md:w-36"
+      : `${sponsorBox.height} ${sponsorBox.width} px-1 md:px-3`;
   // Logo `blend` (PNG latar transparan): tanpa kotak putih/garis, menyatu dengan latar seksi. Outline
   // putih stiker pada gambarnya yang menjaga teks tetap terbaca di mode terang maupun gelap.
   const gayaKotak = sponsor.blend
@@ -44,9 +47,9 @@ const SponsorLogo: React.FC<{ sponsor: ISponsor }> = ({ sponsor }) => {
   // perlu mengubah konfigurasi.
   const isSvg = src.toLowerCase().endsWith(".svg");
 
-  const kelas = `max-h-full object-contain ${sponsor.wide ? "h-auto w-full" : "w-auto"}`;
+  const kelas = `max-h-full object-contain ${sponsor.wide || sebaris ? "h-auto w-full" : "w-auto"}`;
   const dimensi = sponsor.dimensi ?? { width: sponsor.wide ? 658 : 240, height: sponsor.wide ? 105 : 96 };
-  const sizes = sponsor.wide ? "(min-width: 768px) 480px, 90vw" : "240px";
+  const sizes = sponsor.wide ? "(min-width: 768px) 288px, 224px" : "144px";
 
   return (
     <span className={boxClass}>
@@ -74,6 +77,34 @@ const SlotKosong: React.FC = () => (
   </span>
 );
 
+/** Logo, dibungkus tautan bila sponsor punya `url`. */
+const TautanLogo: React.FC<{ sponsor: ISponsor; sebaris?: boolean }> = ({ sponsor, sebaris }) =>
+  sponsor.url ? (
+    <a
+      href={sponsor.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={sponsor.name}
+      className={`rounded-field focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+        sponsor.wide || sebaris ? "flex w-full justify-center" : ""
+      }`}
+    >
+      <SponsorLogo sponsor={sponsor} sebaris={sebaris} />
+    </a>
+  ) : (
+    <SponsorLogo sponsor={sponsor} sebaris={sebaris} />
+  );
+
+/** Gabungkan sponsor berurutan yang `baris`-nya sama menjadi satu kelompok. */
+function kelompokkanBaris(daftar: ISponsor[]): ISponsor[][] {
+  return daftar.reduce<ISponsor[][]>((hasil, sponsor) => {
+    const terakhir = hasil[hasil.length - 1];
+    if (sponsor.baris && terakhir?.[0].baris === sponsor.baris) terakhir.push(sponsor);
+    else hasil.push([sponsor]);
+    return hasil;
+  }, []);
+}
+
 const Logos: React.FC = () => {
   // Daftar kosong → seksi tetap tampil dengan slot kosong (bukan disembunyikan).
   const belumAdaSponsor = sponsors.length === 0;
@@ -87,31 +118,34 @@ const Logos: React.FC = () => {
         </div>
 
         {/* flex-wrap: berapa pun jumlah logonya otomatis turun baris, tetap rata tengah */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4 md:gap-6">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-5 md:gap-x-8 md:gap-y-6">
           {belumAdaSponsor && Array.from({ length: JUMLAH_SLOT_KOSONG }, (_, i) => <SlotKosong key={i} />)}
-          {sponsors.map((sponsor) => {
-            const logo = sponsor.url ? (
-              <a
-                href={sponsor.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={sponsor.name}
-                className={`rounded-field focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                  sponsor.wide ? "flex w-full justify-center" : ""
-                }`}
-              >
-                <SponsorLogo sponsor={sponsor} />
-              </a>
-            ) : (
-              <SponsorLogo sponsor={sponsor} />
-            );
+          {kelompokkanBaris(sponsors).map((kelompok) => {
+            // Mitra sekelas (`baris` sama): satu baris menyamping, logo memanjang diberi porsi lebih lebar.
+            if (kelompok.length > 1) {
+              return (
+                <div key={kelompok[0].name} className="flex basis-full items-center justify-center gap-4 md:gap-10">
+                  {kelompok.map((sponsor) => (
+                    <div
+                      key={sponsor.name}
+                      className={`flex min-w-0 justify-center ${sponsor.wide ? "max-w-[14rem] flex-[2] md:max-w-[18rem]" : "max-w-[6rem] flex-1 md:max-w-[8rem]"}`}
+                    >
+                      <TautanLogo sponsor={sponsor} sebaris />
+                    </div>
+                  ))}
+                </div>
+              );
+            }
+            const [sponsor] = kelompok;
             // Logo `wide` selalu menempati satu baris sendiri di semua lebar layar (urutan array = atas ke bawah).
             return sponsor.wide ? (
               <div key={sponsor.name} className="flex basis-full justify-center">
-                {logo}
+                <TautanLogo sponsor={sponsor} />
               </div>
             ) : (
-              <Fragment key={sponsor.name}>{logo}</Fragment>
+              <Fragment key={sponsor.name}>
+                <TautanLogo sponsor={sponsor} />
+              </Fragment>
             );
           })}
         </div>

@@ -217,12 +217,16 @@ lanjutan untuk agent (kontrak core, cara menguji aman, catatan perubahan): **`do
   3. **Tidak ada tier** (23 Nov 2026, permintaan pemilik): semua sponsor & mitra satu kelompok di bawah judul
      "Didukung oleh", satu ukuran kotak (`sponsorBox`), tanpa label "Sponsor Utama"/"Mitra". JANGAN menambah tier
      atau subjudul kelompok lagi tanpa permintaan pemilik.
-  4. Logo memanjang (rasio > ±4:1, mis. nama + alamat) pakai `wide: true`: kotak dilebarkan (maks. 22rem) agar
-     teks kecilnya terbaca. Di ponsel kotaknya selebar kolom penuh tanpa padding (itu batas terbesar yang mungkin).
+  4. **Ukuran ringkas, skala ponsel dan desktop DIBEDAKAN** (4 Des 2026, permintaan pemilik: logo akan terus
+     bertambah). Ponsel: kotak biasa 6×4rem (tiga per baris), `wide` maks. 14rem. Desktop: 9×5rem, `wide` maks.
+     18rem. Jangan membesarkan lagi tanpa permintaan. Logo memanjang (rasio > ±4:1) pakai `wide: true`.
      **JANGAN mengubah/menyusun ulang isi logo** (teks, proporsi antar-baris) — pemilik hanya mengizinkan
-     penyesuaian UKURAN. Kotak logo biasa juga sengaja lebih besar di ponsel (`sponsorBox`).
+     penyesuaian UKURAN. Ukuran kotak ada di `sponsorBox`.
      Logo tinggi/bertumpuk (rasio < ±0,8, mis. Simbol) pakai `tall: true` — kotak lebih tinggi agar tulisan
      kecilnya terbaca. Logo yang sudah transparan dari sumbernya tidak perlu diolah skrip (cukup dipangkas).
+     **Mitra sekelas berjajar menyamping** lewat `baris` (nilai sama + berurutan di array), di desktop DAN ponsel
+     (permintaan pemilik: Sate Sor Nongko sejajar AKE; kelas mitra lain di baris sendiri). Tetap tanpa label
+     kelompok. Konsekuensi: di ponsel teks kecil di dalam logo menjadi sangat kecil.
   5. Setelah memasang: lihat di desktop dan ponsel 375px (teks terkecil harus terbaca, tanpa overflow).
 - **Mockup jersey/medali/string bag** (seksi `Flyer`): isi hanya lewat `src/data/flyer.ts` (petunjuk di komentar kepalanya);
   jangan hardcode gambar di `Flyer.tsx`. Kotak "Mockup segera hadir" (bila ada slot kosong) termasuk konten SAMPLE yang wajib

@@ -46,6 +46,11 @@ export interface ISponsor {
   url?: string;
   /** true = logo sangat memanjang (mis. teks + alamat): kotaknya dilebarkan agar teks kecil tetap terbaca. */
   wide?: boolean;
+  /**
+   * Kunci baris: sponsor BERURUTAN dengan nilai `baris` sama (mitra sekelas) berjajar menyamping dalam satu
+   * baris di semua lebar layar, ponsel juga. Logo `wide` mendapat porsi lebar lebih besar. Tanpa label kelompok.
+   */
+  baris?: string;
   /** true = logo bertumpuk/tinggi (rasio < ±0,8, mis. bintang + tulisan di bawahnya): kotaknya ditinggikan agar tulisannya terbaca. */
   tall?: boolean;
   /** Dimensi asli file (px) agar rasio gambar benar sebelum dimuat. Bila kosong dipakai ukuran bawaan. */
@@ -55,8 +60,9 @@ export interface ISponsor {
 }
 
 /** Kotak logo: satu ukuran untuk semua sponsor & mitra (tanpa tier). */
-// Di ponsel kotaknya sengaja lebih besar (dua logo per baris) — bukan sekadar versi susut dari desktop.
-export const sponsorBox = { height: "h-28 md:h-32", width: "w-40 md:w-52" };
+// Skala ponsel dan desktop sengaja dibedakan dan dibuat ringkas agar tetap rapi saat logo bertambah:
+// ponsel muat tiga logo biasa per baris (di 375px), desktop lima atau lebih.
+export const sponsorBox = { height: "h-16 md:h-20", width: "w-24 md:w-36" };
 
 // Selama array ini kosong, seksi sponsor (`Logos.tsx`) menampilkan beberapa slot "Logo di sini".
 // Berkas contoh lain di public/images/sponsors/ (kembarin*.png, nganjuk-runners.png) belum dipakai.
@@ -68,7 +74,8 @@ export const sponsors: ISponsor[] = [
   // Logo memanjang (±7:1) dengan teks alamat kecil → `wide` melebarkan kotaknya agar terbaca.
   // File sudah dibersihkan: latar hitam asli dibuang jadi transparan, outline putih stiker dipertahankan
   // agar teks navy terbaca di atas latar terang maupun gelap.
-  { name: "Sate Sor Nongko", logo: "sate-sor-nongko.png", wide: true, blend: true, dimensi: { width: 658, height: 105 } },
+  { name: "Sate Sor Nongko", logo: "sate-sor-nongko.png", wide: true, blend: true, baris: "konsumsi", dimensi: { width: 658, height: 105 } },
+  { name: "AKE", logo: "ake.png", blend: true, baris: "konsumsi", dimensi: { width: 1336, height: 894 } },
   // Lambang/logo bertumpuk (bukan `wide`) berjajar dalam satu baris.
   { name: "PASI (Persatuan Atletik Seluruh Indonesia)", logo: "pasi.png", blend: true, dimensi: { width: 429, height: 501 } },
   // Havor: latar gelap aslinya SENGAJA dipertahankan (permintaan pemilik); sudut membulat sudah ada di file,
