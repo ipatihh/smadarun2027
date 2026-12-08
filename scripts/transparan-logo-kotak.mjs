@@ -1,7 +1,11 @@
 // Membuang latar "KOTAK-KOTAK PALSU" (pola papan catur abu/putih yang ikut tersimpan di JPG hasil unduhan,
 // seolah transparan) atau latar putih polos, menjadi PNG berlatar TRANSPARAN yang dipangkas rapat di
 // public/images/sponsors/. Jalankan:
-//   node scripts/transparan-logo-kotak.mjs <berkas-asli> <nama-keluaran.png>
+//   node scripts/transparan-logo-kotak.mjs <berkas-asli> <nama-keluaran.png> [cx,cy,r]
+//
+// Opsional `cx,cy,r` (px pada gambar asli): lingkaran pelindung untuk logo bulat yang berisi bentuk PUTIH
+// (mis. huruf putih di dalam lingkaran berwarna). Tanpa ini flood fill bisa bocor lewat tepi lingkaran dan
+// menjadikan isi putih transparan. Piksel di dalam lingkaran tidak pernah dianggap latar.
 //
 // Hanya cocok bila tepi luar logo BERWARNA/gelap (mis. lambang berbingkai hijau) — latar dibuang dengan
 // flood fill dari tepi gambar atas piksel terang tak berwarna. Isi logo TIDAK diubah.
@@ -9,7 +13,8 @@ import sharp from "sharp";
 import fs from "node:fs";
 import path from "node:path";
 
-const [asal, nama] = process.argv.slice(2);
+const [asal, nama, lingkaranArg] = process.argv.slice(2);
+const lingkaran = lingkaranArg ? lingkaranArg.split(",").map(Number) : null;
 if (!asal || !nama) {
   console.error("Pemakaian: node scripts/transparan-logo-kotak.mjs <berkas-asli> <nama-keluaran.png>");
   process.exit(1);
@@ -22,6 +27,11 @@ if (!fs.existsSync(asal)) {
 const { data, info } = await sharp(asal).removeAlpha().raw().toBuffer({ resolveWithObject: true });
 const W = info.width, H = info.height;
 const latarkah = (p) => {
+  if (lingkaran) {
+    const [cx, cy, r] = lingkaran;
+    const dx = (p % W) - cx, dy = ((p / W) | 0) - cy;
+    if (dx * dx + dy * dy <= r * r) return false;
+  }
   const r = data[p * 3], g = data[p * 3 + 1], b = data[p * 3 + 2];
   const min = Math.min(r, g, b);
   return min > 175 && Math.max(r, g, b) - min < 40;
