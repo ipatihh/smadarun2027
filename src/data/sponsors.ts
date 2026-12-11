@@ -75,11 +75,13 @@ export const sponsors: ISponsor[] = [
   // agar teks navy terbaca di atas latar terang maupun gelap.
   { name: "Sate Sor Nongko", logo: "sate-sor-nongko.png", wide: true, blend: true, baris: "konsumsi", dimensi: { width: 658, height: 105 } },
   { name: "AKE", logo: "ake.png", blend: true, baris: "konsumsi", dimensi: { width: 1336, height: 894 } },
-  // Logo tinggi (3:4) dengan tulisan kecil di bawah → `tall` meninggikan kotaknya.
-  { name: "Simbol", logo: "simbol.png", blend: true, tall: true, baris: "pendukung", dimensi: { width: 600, height: 800 } },
   // Havor: latar gelap aslinya SENGAJA dipertahankan (permintaan pemilik); sudut membulat sudah ada di file,
   // jadi `blend: true` agar tidak dibungkus kotak putih lagi.
   { name: "Havor Jersey", logo: "havor-jersey-gelap.png", blend: true, baris: "pendukung", dimensi: { width: 600, height: 400 } },
+  { name: "Klinik BPJS Amanah Keluarga", logo: "klinik-amanah-keluarga.png", blend: true, baris: "pendukung", dimensi: { width: 535, height: 448 } },
+  { name: "PT Lintas Data Prima", logo: "lintas-data-prima.png", blend: true, baris: "pendukung", dimensi: { width: 700, height: 291 } },
+  // Logo tinggi (3:4) dengan tulisan kecil di bawah → `tall` meninggikan kotaknya.
+  { name: "Simbol", logo: "simbol.png", blend: true, tall: true, baris: "pendukung", dimensi: { width: 600, height: 800 } },
   // Lambang/logo bertumpuk (bukan `wide`) berjajar dalam satu baris.
   { name: "PASI (Persatuan Atletik Seluruh Indonesia)", logo: "pasi.png", blend: true, dimensi: { width: 429, height: 501 } },
 ];

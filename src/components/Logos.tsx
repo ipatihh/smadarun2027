@@ -122,13 +122,14 @@ const Logos: React.FC = () => {
           {belumAdaSponsor && Array.from({ length: JUMLAH_SLOT_KOSONG }, (_, i) => <SlotKosong key={i} />)}
           {kelompokkanBaris(sponsors).map((kelompok) => {
             // Mitra sekelas (`baris` sama): satu baris menyamping, logo memanjang diberi porsi lebih lebar.
+            // Lebih dari tiga logo biasa: ponsel turun baris (tiga per baris), desktop tetap sebaris.
             if (kelompok.length > 1) {
               return (
-                <div key={kelompok[0].name} className="flex basis-full items-center justify-center gap-4 md:gap-10">
+                <div key={kelompok[0].name} className="flex basis-full flex-wrap items-center justify-center gap-4 md:gap-10">
                   {kelompok.map((sponsor) => (
                     <div
                       key={sponsor.name}
-                      className={`flex min-w-0 justify-center ${sponsor.wide ? "max-w-[14rem] flex-[2] md:max-w-[18rem]" : "max-w-[6rem] flex-1 md:max-w-[8rem]"}`}
+                      className={`flex min-w-0 justify-center ${sponsor.wide ? "max-w-[14rem] flex-[2] md:max-w-[18rem]" : "w-24 md:w-32"}`}
                     >
                       <TautanLogo sponsor={sponsor} sebaris />
                     </div>

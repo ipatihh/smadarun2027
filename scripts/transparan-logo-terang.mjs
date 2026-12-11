@@ -1,6 +1,9 @@
 // Mengubah logo TERANG (perak/putih) berlatar HITAM atau gelap polos menjadi PNG berlatar TRANSPARAN dengan outline
 // gelap di sekelilingnya, dipangkas rapat, lalu disimpan ke public/images/sponsors/. Jalankan:
-//   node scripts/transparan-logo-terang.mjs <berkas-asli> <nama-keluaran.png> [lebar-maks=600]
+//   node scripts/transparan-logo-terang.mjs <berkas-asli> <nama-keluaran.png> [lebar-maks=600] [putih]
+//
+// Argumen `putih`: outline PUTIH, untuk logo berwarna tua (mis. ungu/biru) di latar hitam yang bila tanpa
+// outline hilang di mode gelap.
 //
 // Kebalikan `transparan-logo.mjs` (yang itu untuk logo berteks GELAP beroutline putih di latar hitam).
 // Tanpa outline gelap, logo perak nyaris hilang di latar lavender. Isi logo TIDAK diubah.
@@ -9,7 +12,7 @@ import sharp from "sharp";
 import fs from "node:fs";
 import path from "node:path";
 
-const [asal, nama, lebarArg] = process.argv.slice(2);
+const [asal, nama, lebarArg, warnaArg] = process.argv.slice(2);
 if (!asal || !nama) {
   console.error("Pemakaian: node scripts/transparan-logo-terang.mjs <berkas-asli> <nama-keluaran.png> [lebar-maks]");
   process.exit(1);
@@ -20,7 +23,7 @@ if (!fs.existsSync(asal)) {
 }
 
 const LEBAR_MAKS = Number(lebarArg) || 600;
-const GELAP = [14, 9, 30]; // warna outline
+const GELAP = warnaArg === "putih" ? [255, 255, 255] : [14, 9, 30]; // warna outline
 
 // 1) Buang tepi 3 px (sering ada garis bingkai ekspor), baca warna latar dari pojok, pangkas, kecilkan,
 //    lalu beri ruang untuk outline.
