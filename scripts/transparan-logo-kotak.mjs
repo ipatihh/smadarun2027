@@ -1,7 +1,13 @@
 // Membuang latar "KOTAK-KOTAK PALSU" (pola papan catur abu/putih yang ikut tersimpan di JPG hasil unduhan,
 // seolah transparan) atau latar putih polos, menjadi PNG berlatar TRANSPARAN yang dipangkas rapat di
 // public/images/sponsors/. Jalankan:
-//   node scripts/transparan-logo-kotak.mjs <berkas-asli> <nama-keluaran.png> [cx,cy,r]
+//   node scripts/transparan-logo-kotak.mjs <berkas-asli> <nama-keluaran.png> [cx,cy,r] [ambang=175] [kikis=2]
+//
+// Opsional `ambang` (0–255, bawaan 175): kecerahan minimum piksel yang dianggap latar. Naikkan (mis. 235) bila isi
+// logo berwarna abu-abu terang ikut hilang; gunakan `-` di posisi `cx,cy,r` bila tak ada lingkaran pelindung.
+//
+// Opsional `kikis` (px, bawaan 2): berapa piksel tepi dikikis. Pakai 0 atau 1 bila ada teks tipis (mis. alamat kecil)
+// yang ikut lenyap.
 //
 // Opsional `cx,cy,r` (px pada gambar asli): lingkaran pelindung untuk logo bulat yang berisi bentuk PUTIH
 // (mis. huruf putih di dalam lingkaran berwarna). Tanpa ini flood fill bisa bocor lewat tepi lingkaran dan
@@ -13,8 +19,10 @@ import sharp from "sharp";
 import fs from "node:fs";
 import path from "node:path";
 
-const [asal, nama, lingkaranArg] = process.argv.slice(2);
-const lingkaran = lingkaranArg ? lingkaranArg.split(",").map(Number) : null;
+const [asal, nama, lingkaranArg, ambangArg, kikisArg] = process.argv.slice(2);
+const lingkaran = lingkaranArg && lingkaranArg !== "-" ? lingkaranArg.split(",").map(Number) : null;
+const AMBANG = Number(ambangArg) || 175;
+const KIKIS = kikisArg === undefined ? 2 : Number(kikisArg);
 if (!asal || !nama) {
   console.error("Pemakaian: node scripts/transparan-logo-kotak.mjs <berkas-asli> <nama-keluaran.png>");
   process.exit(1);
@@ -34,7 +42,7 @@ const latarkah = (p) => {
   }
   const r = data[p * 3], g = data[p * 3 + 1], b = data[p * 3 + 2];
   const min = Math.min(r, g, b);
-  return min > 175 && Math.max(r, g, b) - min < 40;
+  return min > AMBANG && Math.max(r, g, b) - min < 40;
 };
 
 const latar = new Uint8Array(W * H);
@@ -53,7 +61,7 @@ while (tumpukan.length) {
 
 // Kikis 2 px (buang sisa campuran warna latar di tepi), lalu haluskan.
 let topeng = Uint8Array.from(latar, (v) => (v ? 0 : 255));
-for (let n = 0; n < 2; n++) {
+for (let n = 0; n < KIKIS; n++) {
   const baru = Uint8Array.from(topeng);
   for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
     const p = y * W + x;
