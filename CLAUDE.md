@@ -219,6 +219,8 @@ lanjutan untuk agent (kontrak core, cara menguji aman, catatan perubahan): **`do
      gelap). Latar kotak-kotak palsu (JPG unduhan): `scripts/transparan-logo-kotak.mjs`. Logo transparan memakai `blend: true` → tampil tanpa kotak putih/garis.
      Pengecualian atas permintaan pemilik: **Havor Jersey mempertahankan latar gelap aslinya** — dipotong rata,
      sudut membulat ditanam di file (`blend: true` agar tanpa kotak putih). JANGAN membuang latarnya lagi.
+     **Apotek Sedudo** juga tidak dibuang latarnya: diselaraskan ke lavender tema (18 Des 2026), karena gambar kecil
+     berteks tipis jadi bergerigi bila latarnya dibuang.
   3. **Tidak ada tier** (23 Nov 2026, permintaan pemilik): semua sponsor & mitra satu kelompok di bawah judul
      "Didukung oleh", satu ukuran kotak (`sponsorBox`), tanpa label "Sponsor Utama"/"Mitra". JANGAN menambah tier
      atau subjudul kelompok lagi tanpa permintaan pemilik.

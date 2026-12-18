@@ -68,10 +68,10 @@ export const sponsorBox = { height: "h-16 md:h-20", width: "w-24 md:w-36" };
 // Berkas contoh lain di public/images/sponsors/ (kembarin*.png, nganjuk-runners.png) belum dipakai.
 export const sponsors: ISponsor[] = [
   // Urutan array = urutan tampil dari atas ke bawah (logo `wide` masing-masing satu baris sendiri).
-  // Mitra pertama (kemungkinan penyumbang terbesar, permintaan pemilik): paling atas. Rasio 2,4:1 tapi diberi
-  // `wide` agar kotaknya lebih lebar dan alamat kecilnya terbaca. Latar putih dibuang dengan ambang 238 tanpa kikis
-  // (`transparan-logo-kotak.mjs <asli> apotek-sedudo.png - 238 0`) supaya isi abu-abu terang dan alamat tidak lenyap.
-  { name: "Apotek Sedudo", logo: "apotek-sedudo.png", wide: true, blend: true, dimensi: { width: 579, height: 237 } },
+  // Mitra pertama (permintaan pemilik): paling atas. Rasio 2,3:1 tapi diberi `wide` agar teksnya terbaca.
+  // Latarnya SENGAJA tidak dibuang (permintaan pemilik 18 Des 2026): putih dan abu-abu oval diselaraskan ke lavender
+  // tema (sama dengan --background mode terang), sudut membulat ditanam di file; di mode gelap tampil sebagai kartu.
+  { name: "Apotek Sedudo", logo: "apotek-sedudo-lavender.png", wide: true, blend: true, dimensi: { width: 609, height: 267 } },
   { name: "Reza.Photowork", logo: "reza-photowork.png", wide: true, blend: true, dimensi: { width: 910, height: 136 } },
   { name: "Berkah Mediatech", logo: "berkah-mediatech.png", blend: true, tall: true, dimensi: { width: 869, height: 765 } },
   // Logo memanjang (±7:1) dengan teks alamat kecil → `wide` melebarkan kotaknya agar terbaca.
