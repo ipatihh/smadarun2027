@@ -19,12 +19,13 @@ const ContentSecurityPolicy = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    // Optimasi bawaan Next aktif (resize + WebP/AVIF). Sebelumnya dimatikan total,
-    // sehingga foto sample berukuran megabyte dikirim apa adanya ke pengunjung mobile.
-    // Semua gambar di sini lokal (folder /public), tidak ada host eksternal yang perlu
-    // di-allowlist.
-    formats: ["image/avif", "image/webp"],
-    qualities: [75, 90],
+    // JANGAN kembali ke pengolah gambar bawaan Vercel: kuota Hobby dipakai bersama semua project setim
+    // (termasuk kembar.in) dan bila habis gambar baru dibalas 402 alias rusak (18 Des 2026). Varian WebP dibuat
+    // saat build oleh scripts/buat-varian-gambar.mjs; daftar lebar di bawah harus sama dengan src/lib/lebarGambar.json.
+    loader: "custom",
+    loaderFile: "./src/lib/loaderGambar.ts",
+    imageSizes: [256, 384],
+    deviceSizes: [640, 1080, 1920],
   },
   async headers() {
     return [

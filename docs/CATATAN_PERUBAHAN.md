@@ -5,6 +5,14 @@ Detail teknis ada di pesan commit (`git show <hash>`) dan di `INTEGRASI_CORE.md`
 
 ---
 
+## 18 Desember 2026 — Gambar tidak lagi bergantung kuota olah gambar Vercel
+
+- Gejala: logo Apotek Sedudo rusak di situs live, gambar lama normal. `/_next/image` membalas 402
+  `OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED`: kuota Hobby tim (bersama kembar.in) habis, yang tersisa hanya cache.
+- Kini varian WebP dibuat saat build (`scripts/buat-varian-gambar.mjs`) dan dipakai lewat loader `next/image`.
+
+---
+
 ## 26 November 2026 — SEO: gambar pratinjau /daftar dan `validFrom`
 
 - `/daftar` tidak punya `og:image`/`twitter:image` karena `openGraph` halaman menggantikan milik layout.

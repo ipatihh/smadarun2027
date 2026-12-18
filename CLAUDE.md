@@ -203,6 +203,11 @@ lanjutan untuk agent (kontrak core, cara menguji aman, catatan perubahan): **`do
 - **Favicon & OG image**: jangan tulis `images` di `openGraph`/`twitter` pada `layout.tsx` — Next
   memasangnya otomatis dari berkas di `src/app/` (lihat `docs/PANDUAN_ASET.md`). Referensi ke file
   yang tidak ada membuat pratinjau tautan rusak tanpa error.
+- **Gambar TIDAK lewat pengolah gambar Vercel** (18 Des 2026). Kuota Hobby dipakai bersama semua project setim
+  (termasuk kembar.in); saat habis, `/_next/image` membalas 402 untuk gambar yang belum ada di cache, jadi hanya
+  gambar BARU yang rusak. `npm run dev`/`build` membuat varian WebP ke `public/_img/` (tak ter-track) lewat
+  `scripts/buat-varian-gambar.mjs`, dan `next/image` memakainya lewat `src/lib/loaderGambar.ts`. Gambar baru cukup
+  ditaruh di `public/images/`; saat dev server sudah menyala, jalankan ulang (atau jalankan skripnya) agar variannya ada.
 - **Logo sekolah & event**: isi hanya lewat `src/data/logo.ts` (komponen `BrandLogo`), jangan taruh
   `<img>` logo langsung di Header/Hero/Footer. Tidak ada placeholder bila kosong; wajib diisi sebelum go-live.
 - **Aturan memasang sponsor/mitra** (keputusan pemilik, 23 Nov 2026; seksi `Logos.tsx`, data `src/data/sponsors.ts`):
@@ -290,6 +295,12 @@ lanjutan untuk agent (kontrak core, cara menguji aman, catatan perubahan): **`do
   halaman terasa panjang dan tidak sederhana. Jangan menambah seksi/FAQ yang mengulangnya.
 
 ## Gotcha operasional
+
+- **BIB lari dibuat di repo ini: `scripts/bib/` (baca `scripts/bib/README.md` dulu).** Bila pemilik minta
+  BIB, kosongan untuk studio cetak, template Studio BIB, atau PNG BIB, JANGAN mendesain dari nol lagi:
+  `sh scripts/bib/kosong.sh` (kosongan per kategori, PDF + PNG 600 dpi) atau `buat-bib.py <csv>` (bernomor).
+  Warna kategori, posisi kategori di atas nomor, dan tab tanpa kotak putih adalah keputusan pemilik
+  (10 Des 2026) — rinciannya di README itu.
 
 - **Nama pemesan, peserta, dan kontak darurat otomatis kapital** (19 Nov 2026, permintaan pemilik).
   `src/lib/nama.ts` mempertahankan spasi saat mengetik dan merapikannya saat blur/pengiriman; server memakai

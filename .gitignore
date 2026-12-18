@@ -16,6 +16,9 @@
 # production
 /build
 
+# varian gambar buatan scripts/buat-varian-gambar.mjs
+/public/_img/
+
 # misc
 .DS_Store
 *.pem
