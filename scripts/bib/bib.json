@@ -1,0 +1,238 @@
+{
+  "_catatan": "BIB SMADARUN 2027 — desain sekolah revisi 21 Des 2026 + saran: nama di tengah, tab penanda tanpa kotak putih, EMERGENCY CALL di tengah, sponsor dua baris rata. Skema: mesin/bib.py (skill desain-bib). Koordinat = kanvas 1280 × 904, y dari atas. Pojok bebas lubang peniti (zona ±13 mm dari tiap pojok), 21 Des 2026.",
+  "judul": "BIB SMADARUN 2027",
+  "kertas_mm": [
+    210,
+    148
+  ],
+  "kanvas_px": [
+    1280,
+    904
+  ],
+  "bleed_mm": 0,
+  "warna_teks": "#231F23",
+  "warna_kategori": {
+    "U-18 PA": "#F4FF7C",
+    "U-18 PI": "#FFA0BF",
+    "UMUM": "#A9FFF4"
+  },
+  "font": {
+    "nomor": "font/Poppins-ExtraBold.ttf",
+    "tebal": "font/Poppins-Bold.ttf",
+    "biasa": "font/Poppins-Regular.ttf",
+    "sedang": "font/Poppins-Medium.ttf"
+  },
+  "elemen": [
+    {
+      "tipe": "kotak",
+      "_": "panel berwarna kategori",
+      "x": 0,
+      "y": 130,
+      "w": 1280,
+      "h": 618,
+      "warna": "kategori"
+    },
+    {
+      "tipe": "kotak",
+      "_": "tab Penanda BIB (tanpa kotak putih: Studio BIB mencetak bingkai putihnya sendiri)",
+      "x": 915,
+      "y": 57,
+      "w": 215,
+      "h": 73,
+      "warna": "kategori"
+    },
+    {
+      "tipe": "qr",
+      "_": "hanya di sampel bernomor; BIB asli memakai Penanda dari Studio BIB",
+      "x": 933,
+      "y": 67,
+      "sisi": 177,
+      "margin": 14,
+      "isi": "{kode_rapat}",
+      "hanya_bernomor": true
+    },
+    {
+      "tipe": "teks",
+      "_": "kategori di atas nomor",
+      "isi": "{kategori}",
+      "x": 644,
+      "garis_dasar": 230,
+      "tinggi_kapital": 40,
+      "font": "tebal",
+      "lebar_maks": 560
+    },
+    {
+      "tipe": "teks",
+      "_": "nomor BIB (Studio BIB)",
+      "isi": "{kode}",
+      "x": 644,
+      "garis_dasar": 472,
+      "tinggi_kapital": 197,
+      "font": "nomor",
+      "lebar_maks": 1010,
+      "acuan_lebar": "M 0000",
+      "hanya_bernomor": true
+    },
+    {
+      "tipe": "teks",
+      "_": "nama di TENGAH, selebar BIB (Studio BIB)",
+      "isi": "{nama}",
+      "pengganti": "NAMA PESERTA",
+      "x": 640,
+      "garis_dasar": 557,
+      "tinggi_kapital": 37,
+      "font": "tebal",
+      "lebar_maks": 1180,
+      "min_skala": 0.6,
+      "hanya_bernomor": true
+    },
+    {
+      "tipe": "centang",
+      "label": "MEDAL",
+      "x": 265,
+      "garis_dasar": 641,
+      "tinggi_kapital": 37,
+      "kotak": 50,
+      "jarak": 15,
+      "tebal": 6,
+      "radius": 12
+    },
+    {
+      "tipe": "centang",
+      "label": "REFRESHMENT",
+      "x": 873,
+      "garis_dasar": 641,
+      "tinggi_kapital": 37,
+      "kotak": 50,
+      "jarak": 15,
+      "tebal": 6,
+      "radius": 12
+    },
+    {
+      "tipe": "teks",
+      "_": "BLOOD TYPE dihapus sekolah; EMERGENCY CALL rata kiri, sejajar tepi kiri kotak MEDAL, diperkecil 25→19 (permintaan pemilik 21 Des 2026)",
+      "isi": "EMERGENCY CALL :",
+      "nilai": "{kontak_darurat}",
+      "rata": "kiri",
+      "x": 143,
+      "garis_dasar": 714,
+      "tinggi_kapital": 19,
+      "font": "biasa",
+      "font_nilai": "sedang"
+    },
+    {
+      "tipe": "logo",
+      "_": "logo penyelenggara",
+      "x": 92,
+      "tengah_y": 68,
+      "jarak": 20,
+      "rata": "kiri",
+      "logo": [
+        {
+          "file": "aset/smada.png",
+          "tinggi": 98
+        },
+        {
+          "file": "aset/hyperion-sementara.png",
+          "tinggi": 106
+        },
+        {
+          "file": "aset/53-sementara.png",
+          "tinggi": 100
+        },
+        {
+          "file": "aset/smadarun-sementara.png",
+          "tinggi": 72
+        }
+      ]
+    },
+    {
+      "tipe": "logo",
+      "_": "sponsor baris 1 (urutan desain sekolah)",
+      "x": 95,
+      "x1": 860,
+      "tengah_y": 788,
+      "rata": "sebar",
+      "logo": [
+        {
+          "file": "../../public/images/sponsors/reza-photowork.png",
+          "tinggi": 26
+        },
+        {
+          "file": "../../public/images/sponsors/berkah-mediatech.png",
+          "tinggi": 58
+        },
+        {
+          "file": "../../public/images/sponsors/simbol.png",
+          "tinggi": 60
+        },
+        {
+          "file": "../../public/images/sponsors/ake.png",
+          "tinggi": 52
+        },
+        {
+          "file": "../../public/images/sponsors/klinik-amanah-keluarga.png",
+          "tinggi": 54
+        },
+        {
+          "file": "../../public/images/sponsors/havor-jersey-gelap.png",
+          "tinggi": 48
+        }
+      ]
+    },
+    {
+      "tipe": "logo",
+      "_": "sponsor baris 2",
+      "x": 95,
+      "x1": 860,
+      "tengah_y": 866,
+      "rata": "sebar",
+      "logo": [
+        {
+          "file": "aset/apotek-sedudo-sementara.png",
+          "tinggi": 64
+        },
+        {
+          "file": "../../public/images/sponsors/sate-sor-nongko.png",
+          "tinggi": 28
+        },
+        {
+          "file": "../../public/images/sponsors/lintas-data-prima.png",
+          "tinggi": 44
+        },
+        {
+          "file": "aset/prima-swalayan-sementara.png",
+          "tinggi": 54
+        },
+        {
+          "file": "aset/logo-f-sementara.png",
+          "tinggi": 54
+        }
+      ]
+    },
+    {
+      "tipe": "logo",
+      "_": "PASI setinggi dua baris",
+      "x": 884,
+      "tengah_y": 827,
+      "rata": "kiri",
+      "logo": [
+        {
+          "file": "../../public/images/sponsors/pasi.png",
+          "tinggi": 110
+        }
+      ]
+    },
+    {
+      "tipe": "teks",
+      "_": "jarak lomba",
+      "isi": "5K",
+      "kapital": false,
+      "x": 1190,
+      "rata": "kanan",
+      "garis_dasar": 858,
+      "tinggi_kapital": 96,
+      "font": "nomor"
+    }
+  ]
+}

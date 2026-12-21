@@ -300,7 +300,8 @@ lanjutan untuk agent (kontrak core, cara menguji aman, catatan perubahan): **`do
 
 - **BIB lari dibuat di repo ini: `scripts/bib/` (baca `scripts/bib/README.md` dulu).** Bila pemilik minta
   BIB, kosongan untuk studio cetak, template Studio BIB, atau PNG BIB, JANGAN mendesain dari nol lagi:
-  `sh scripts/bib/kosong.sh` (kosongan per kategori, PDF + PNG 600 dpi) atau `buat-bib.py <csv>` (bernomor).
+  `sh scripts/bib/kosong.sh` (kosongan per kategori, PDF + PNG 600 dpi) atau `mesin/bib.py bib.json --csv` (bernomor);
+  tata letak sepenuhnya di `scripts/bib/bib.json`.
   Warna kategori, posisi kategori di atas nomor, dan tab tanpa kotak putih adalah keputusan pemilik
   (10 Des 2026) — rinciannya di README itu.
 
